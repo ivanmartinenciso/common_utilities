@@ -54,6 +54,57 @@ unset color_prompt force_color_prompt
 # It prints a compact 'git status -s' output for each repo that has any changes.
 alias gitcheck='\''for d in $(find . -name ".git" -type d 2>/dev/null); do (cd "${d%/.git}" && [ -n "$(git status -s)" ] && echo "=== $(pwd) ===" && git status -s && echo); done'\''
 
+# Function to commit and push changes in all git repositories in subdirectories
+gitpushall() {
+  msg="$*"
+  if [ -z "$msg" ]; then
+    echo "❌ Please provide a commit message."
+    echo "Usage: gitpushall \"Your commit message here\""
+    return 1
+  fi
+
+  for d in */.git; do
+    repo="${d%/.git}"
+    cd "$repo" || continue
+
+    if [ -n "$(git status --porcelain)" ]; then
+      echo "🚀 Pushing changes in $repo..."
+      git add -A
+      git commit -am "$msg"
+      git push
+    else
+      echo "✅ No changes in $repo"
+    fi
+
+    cd - >/dev/null || return
+  done
+}
+
+# Function to fetch latest changes in all git repositories in subdirectories
+gitfetchall() {
+  for d in */.git; do
+    repo="${d%/.git}"
+    cd "$repo" || continue
+
+    echo "📥 Fetching latest changes in $repo..."
+    git fetch --prune
+
+    cd - >/dev/null || return
+  done
+}
+
+# Function to pull latest changes in all git repositories in subdirectories
+gitpullall() {
+  for d in */.git; do
+    repo="${d%/.git}"
+    cd "$repo" || continue
+
+    echo "📥 Pulling latest changes in $repo..."
+    git pull
+
+    cd - >/dev/null || return
+  done
+}
 '
 
 rc_file="$HOME/.bashrc"
