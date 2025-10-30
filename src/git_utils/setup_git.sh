@@ -29,8 +29,7 @@ git config --global alias.br 'branch -r'
 git config --global alias.bl 'branch -l'
 git config --global alias.ba 'branch --all'
 git config --global alias.merged 'branch --merged'
-git config --global alias.tree=log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(auto)%d%C(reset)' --all
-
+git config --global alias.tree "log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(auto)%d%C(reset)' --all"
 
 # ---------- Bash prompt ----------
 git_configuration='
@@ -49,6 +48,12 @@ else
 fi
 
 unset color_prompt force_color_prompt
+
+# Alias to check git status in all subdirectories
+# This command scans all folders under the current directory that contain .git repositories.
+# It prints a compact 'git status -s' output for each repo that has any changes.
+alias gitcheck='\''for d in $(find . -name ".git" -type d 2>/dev/null); do (cd "${d%/.git}" && [ -n "$(git status -s)" ] && echo "=== $(pwd) ===" && git status -s && echo); done'\''
+
 '
 
 rc_file="$HOME/.bashrc"
@@ -102,5 +107,7 @@ echo "--------------------------------"
 GIT_PAGER= git config --global --list
 echo
 echo "Usage tip: try 'git tree' to see a pretty commit graph."
-
+echo "You can also use 'gitcheck' to quickly see modified repos in subdirectories."
+echo
+echo "✔ Setup complete!"
 exit 0
