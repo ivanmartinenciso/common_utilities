@@ -52,7 +52,7 @@ unset color_prompt force_color_prompt
 # Alias to check git status in all subdirectories
 # This command scans all folders under the current directory that contain .git repositories.
 # It prints a compact 'git status -s' output for each repo that has any changes.
-alias gitcheck='\''for d in $(find . -name ".git" -type d 2>/dev/null); do (cd "${d%/.git}" && [ -n "$(git status -s)" ] && echo "=== $(pwd) ===" && git status -s && echo); done'\''
+alias gitcheck='for d in $(find . -name ".git" -type d 2>/dev/null); do (cd "${d%/.git}" && [ -n "$(git status -s)" ] && echo "=== $(pwd) ===" && git status -s && echo); done'
 
 # Function to commit and push changes in all git repositories in subdirectories
 gitpushall() {
